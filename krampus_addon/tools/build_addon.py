@@ -68,14 +68,18 @@ T_ = "q.life_time"
 # ---------- idle ----------
 idle = {
     "root": {"position": [0, sn(40, 0.4), 0]},
-    "waist": {"rotation": [sn(40, 1), sn(5, 3), add(sn(6, 2.5), sn(2.3, 1.5))]},              # slow posture shifts
-    "chest": {"rotation": [sn(40, 2.2, 30), sn(7, 3), 0]},                                      # breathing
-    "neck": {"rotation": [sn(23, 3), add(sn(11, 8), f"{rnd_step(0.25, 77)} * 10"), sn(9, 4)]},
+    "waist": {"rotation": [sn(40, 1.5), sn(9, 7), add(sn(12, 4), sn(4.3, 2))]},               # slow posture shifts
+    "leftLeg": {"rotation": [sn(12, 3, 90), 0, sn(12, 2.5)]}, "rightLeg": {"rotation": [sn(12, -3, 90), 0, sn(12, 2.5)]},
+    "leftShin": {"rotation": [f"math.max(0, {sn(12, 6)})", 0, 0]}, "rightShin": {"rotation": [f"math.max(0, {sn(12, -6)})", 0, 0]},
+    "chest": {"rotation": [sn(40, 3.5, 30), sn(11, 6), sn(9, 3)]},                               # breathing
+    "neck": {"rotation": [sn(23, 5), add(sn(11, 14), f"{rnd_step(0.25, 77)} * 18"), sn(9, 7)]},
     "head": {"rotation": [sn(17, 3, 40), sn(13, 6, 20), add(sn(7, 5), f"{burst(31, 30)} * {sn(900, 6)}")]},  # twitches
     "jaw": {"rotation": [add(sn(40, 3), f"{burst(13, 20)} * 14"), 0, 0]},
-    "rightArm": {"rotation": [sn(20, 2.5, 120), 0, sn(25, 1.5, 60)]},
-    "leftArm": {"rotation": [sn(20, 1.5), 0, sn(25, 1)]},
-    "sack": {"rotation": [sn(35, 3), 0, sn(28, 2.5, 50)]},
+    "rightArm": {"rotation": [sn(20, 7, 120), sn(14, 5), sn(25, 4, 60)]},
+    "rightForearm": {"rotation": [sn(26, 8, 40), 0, 0]},
+    "leftArm": {"rotation": [sn(20, 4), 0, sn(25, 2.5)]},
+    "leftForearm": {"rotation": [sn(22, 5, 70), 0, 0]},
+    "sack": {"rotation": [sn(35, 6), 0, sn(28, 5, 50)]},
     "sackBody": {"rotation": [sn(35, 2, -60), 0, sn(28, 2, -20)]},
     "sackLump": {"position": [f"{burst(47, 12)} * 1.6", f"{burst(47, 12)} * 1.0", f"{burst(29, 16)} * -1.4"],
                  "rotation": [0, 0, f"{burst(47, 12)} * 15"]},                                 # something struggling inside
@@ -84,8 +88,8 @@ idle = {
 for i, b in enumerate(HAT[1:]): idle[b] = {"rotation": [sn(30, 1 + i, -25 * i), 0, sn(22, 1.5 + i, -30 * i)]}
 for i, b in enumerate(TONGUE): idle[b] = {"rotation": [sn(50, 3 + 2 * i, -40 * i), 0, sn(37, 4 + 2 * i, -35 * i)]}
 for j in range(4): idle[f"rightFinger{j}_0"] = {"rotation": [add(sn(55, 4, j * 50), f"{burst(19 + j, 18)} * -15"), 0, 0]}
-A["animation.krampus.idle"] = {"loop": True, "animation_length": 6.8, "bones": idle,
-    "sound_effects": {"0.4": {"effect": "breath"}, "3.8": {"effect": "breath"}, "5.6": {"effect": "sack"}}}
+A["animation.krampus.idle"] = {"loop": True, "animation_length": 12.0, "bones": idle,
+    "sound_effects": {"0.4": {"effect": "breath"}, "8.5": {"effect": "sack"}}}
 
 # ---------- eyes ----------
 def eye_anim(mode):
@@ -195,7 +199,7 @@ hunt = {
 }
 for j in range(4):
     for k in range(3): hunt[f"rightFinger{j}_{k}"] = {"rotation": [sn(280, 10, j * 45 + k * 30), 0, 0]}
-A["animation.krampus.hunt"] = {"loop": True, "animation_length": 2.4, "bones": hunt,
+A["animation.krampus.hunt"] = {"loop": True, "animation_length": 7.0, "bones": hunt,
     "sound_effects": {"0.0": {"effect": "hunt"}}}
 
 # ---------- crouch: low stalking posture, head pushed forward, scanning ----------
@@ -211,7 +215,7 @@ crouch.update({
     "coatBack": {"rotation": [-20, 0, 0]}, "coatFrontL": {"rotation": [-30, 0, 0]}, "coatFrontR": {"rotation": [-30, 0, 0]},
     "hat": {"rotation": [8, 0, 0]}, "hat1": {"rotation": [10, 0, 0]},
 })
-A["animation.krampus.crouch"] = {"loop": True, "animation_length": 4.0, "bones": crouch,
+A["animation.krampus.crouch"] = {"loop": True, "animation_length": 10.0, "bones": crouch,
     "sound_effects": {"1.0": {"effect": "breath"}}}
 
 # ---------- detection (one-shot, 2.0 s) ----------
@@ -321,7 +325,7 @@ enr.update({
 for j in range(4):
     for k in range(3): enr[f"rightFinger{j}_{k}"] = {"rotation": [add(-12, sn(350, 6, j * 40 + k * 25)), 0, 0]}
 for i, b in enumerate(TONGUE): enr[b] = {"rotation": [sn(110, 6 + 3 * i, -40 * i), 0, sn(90, 7 + 3 * i, -30 * i)]}
-A["animation.krampus.enraged"] = {"loop": True, "animation_length": 3.0, "bones": enr,
+A["animation.krampus.enraged"] = {"loop": True, "animation_length": 9.0, "bones": enr,
     "sound_effects": {"1.2": {"effect": "breath"}}}
 
 # ---------- head drop (one-shot, 3.0 s): the head lifts off, turns and sinks to float before the chest ----------
@@ -461,11 +465,11 @@ snd_files = sorted(f[:-4] for f in os.listdir(f"{SRC}/sounds") if f.endswith(".o
 def files(prefix): return [f for f in snd_files if re.fullmatch(prefix + r"\d*", f)]
 DEFS = {}
 for ev, (prefix, vol, dist, pitch) in {
-        "kr.breath": ("breath", 0.7, 20, [0.9, 1.05]), "kr.step": ("step", 1.0, 32, [0.85, 1.1]),
-        "kr.detect": ("detect", 1.0, 48, [1, 1]), "kr.hunt": ("hunt", 0.9, 40, [0.95, 1.05]),
+        "kr.breath": ("breath", 0.35, 12, [0.9, 1.05]), "kr.step": ("step", 0.7, 24, [0.85, 1.1]),
+        "kr.detect": ("detect", 1.0, 48, [1, 1]), "kr.hunt": ("hunt", 0.55, 24, [0.95, 1.05]),
         "kr.roar": ("roar", 1.0, 64, [0.95, 1.0]), "kr.transform": ("transform", 1.0, 64, [1, 1]),
         "kr.injured": ("injured", 0.9, 32, [0.9, 1.1]), "kr.head_drop": ("head_drop", 1.0, 48, [1, 1]),
-        "kr.sack": ("sack", 0.6, 16, [0.9, 1.1]), "kr.death": ("death", 1.0, 64, [1, 1])}.items():
+        "kr.sack": ("sack", 0.35, 10, [0.9, 1.1]), "kr.death": ("death", 1.0, 64, [1, 1])}.items():
     fl = files(prefix); assert fl, ev
     DEFS[ev] = {"category": "hostile", "min_distance": 4.0, "max_distance": float(dist),
                 "sounds": [{"name": f"sounds/krampus/{f}", "volume": vol, "pitch": 1.0} for f in fl]}
@@ -510,14 +514,17 @@ def hunt_ev(only_from=None):
     if only_from:
         steps = [{**st, "filters": {"all_of": [only_from] + ([st["filters"]] if "filters" in st else [])}} for st in steps]
     return {"sequence": steps}
+def selector(radius, must_see):
+    return {"minecraft:behavior.nearest_attackable_target": {"priority": 2, "must_see": must_see, "reselect_targets": True,
+        "within_radius": radius, "entity_types": [{"filters": {"test": "is_family", "subject": "other", "value": "player"}, "max_dist": radius}]}}
+STROLL = {"minecraft:behavior.random_stroll": {"priority": 7, "speed_multiplier": 0.8, "interval": 60}}
 hunting_core = {
-    "minecraft:behavior.nearest_attackable_target": {"priority": 2, "must_see": False, "reselect_targets": True, "within_radius": 48,
-        "entity_types": [{"filters": {"test": "is_family", "subject": "other", "value": "player"}, "max_dist": 48}]},
+    **selector(48, False), **STROLL,
     "minecraft:behavior.melee_attack": {"priority": 3, "speed_multiplier": 1.0, "track_target": True, "reach_multiplier": 3.0},
     "minecraft:movement": {"value": 0.34},
-    "minecraft:timer": {"looping": False, "time": [11, 18], "randomInterval": True, "time_down_event": {"event": f"{P}:roar"}},
+    "minecraft:timer": {"looping": False, "time": [18, 30], "randomInterval": True, "time_down_event": {"event": f"{P}:roar"}},
 }
-frozen = {"minecraft:movement": {"value": 0.0},
+frozen = {"minecraft:movement": {"value": 0.0}, **selector(48, False),
           "minecraft:behavior.look_at_player": {"priority": 0, "look_distance": 48, "probability": 1.0, "look_time": [3, 5]}}
 invulnerable = {"minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": False}]}}
 bp_entity = {"format_version": "1.20.80", "minecraft:entity": {
@@ -527,10 +534,10 @@ bp_entity = {"format_version": "1.20.80", "minecraft:entity": {
             f"{P}:enraged": {"type": "bool", "default": False, "client_sync": True},
             f"{P}:headless": {"type": "bool", "default": False, "client_sync": True}}},
     "component_groups": {
-        "kr_calm": {"minecraft:movement": {"value": 0.2},
+        "kr_calm": {"minecraft:movement": {"value": 0.2}, **selector(22, True),
                     "minecraft:behavior.random_stroll": {"priority": 6, "speed_multiplier": 1.0, "interval": 120},
                     "minecraft:timer": {"looping": False, "time": [25, 45], "randomInterval": True, "time_down_event": {"event": f"{P}:crouch"}}},
-        "kr_crouch": {"minecraft:movement": {"value": 0.12},
+        "kr_crouch": {"minecraft:movement": {"value": 0.12}, **selector(26, True),
                       "minecraft:behavior.random_stroll": {"priority": 6, "speed_multiplier": 1.0, "interval": 40},
                       "minecraft:timer": {"looping": False, "time": [7, 11], "randomInterval": True, "time_down_event": {"event": f"{P}:uncrouch"}}},
         "kr_frozen": frozen,
@@ -540,7 +547,7 @@ bp_entity = {"format_version": "1.20.80", "minecraft:entity": {
         "kr_transforming": {**invulnerable, "minecraft:timer": {"looping": False, "time": 3.2, "time_down_event": {"event": f"{P}:end_transform"}}},
         "kr_hunting_enraged": {**hunting_core, "minecraft:attack": {"damage": 20}, "minecraft:movement": {"value": 0.4},
                        "minecraft:behavior.melee_attack": {"priority": 3, "speed_multiplier": 1.15, "track_target": True, "reach_multiplier": 3.2},
-                       "minecraft:timer": {"looping": False, "time": [8, 13], "randomInterval": True, "time_down_event": {"event": f"{P}:roar"}}},
+                       "minecraft:timer": {"looping": False, "time": [12, 20], "randomInterval": True, "time_down_event": {"event": f"{P}:roar"}}},
         "kr_head_drop": {**invulnerable, "minecraft:timer": {"looping": False, "time": 3.0, "time_down_event": {"event": f"{P}:end_head_drop"}}},
     },
     "components": {
@@ -572,10 +579,10 @@ bp_entity = {"format_version": "1.20.80", "minecraft:entity": {
             {"filters": {"all_of": [{"test": "actor_health", "subject": "self", "operator": "<=", "value": MAXHP // 4},
                                     flag("enraged", True), flag("headless", False), st_is("hunting")]},
              "event": f"{P}:head_drop"},
-            {"filters": {"all_of": [{"test": "distance_to_nearest_player", "operator": "<", "value": 20},
+            {"filters": {"all_of": [{"test": "has_target", "subject": "self", "value": True},
                                     {"any_of": [st_is("idle"), st_is("crouching")]}]},
              "event": f"{P}:detect"},
-            {"filters": {"all_of": [{"test": "distance_to_nearest_player", "operator": ">", "value": 48},
+            {"filters": {"all_of": [{"test": "has_target", "subject": "self", "value": False},
                                     st_is("hunting"), flag("enraged", False)]},
              "event": f"{P}:calm"}]},
     },

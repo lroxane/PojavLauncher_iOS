@@ -311,9 +311,9 @@ cbox("sackLump", gx + 8.6, y + 17, gz - 4.6, 2.2, 3.4, 2.2, "sack", 0.2)
 # ================================================================ GOAT LEGS (digitigrade, hooves)
 def leg(side, rt, rs, rc, rh):
     s = 1 if side == "left" else -1
-    lx = 4.0 * s
+    lx = 5.6 * s
     th = bone(f"{side}Leg", "root", [lx, HIP + 2, 0.5], rt)
-    limb(th, lx, 0.5, HIP + 4, 54, 9.0, 7.0, 5.8, "fur_dark", n=4)
+    limb(th, lx, 0.5, HIP + 4, 54, 7.6, 6.2, 5.4, "fur_dark", n=4)
     for k in range(4):                                                            # shaggy tufts
         cbox(th, lx + s * rnd.uniform(1.5, 3), 76 - k * 6.5, rnd.uniform(-1, 2.5), 2.6, 5, 2.6, "fur_dark", 0,
              [rnd.uniform(-15, 15), 0, 20 * s], [lx + s * 2, 78 - k * 6.5, 0.5])
